@@ -21,7 +21,7 @@ context.task(
 context.task(
 	name:    'build-prod'
 	depends: ['format']
-	run:     |self| system('v -cc clang -prod src/. -o ${app_name}')
+	run:     |self| system('v -prod src/. -o ${app_name}')
 )
 
 context.task(

@@ -14,7 +14,7 @@ fn error_view(mut window gui.Window) gui.View {
 		content: [
 			gui.row(
 				h_align: .center
-        v_align: .top
+				v_align: .top
 				sizing:  gui.fill_fit
 				padding: gui.padding_small
 				spacing: 4
@@ -30,7 +30,7 @@ fn error_view(mut window gui.Window) gui.View {
 			),
 			gui.row(
 				h_align: .center
-        v_align: .middle
+				v_align: .middle
 				sizing:  gui.fill_fit
 				padding: gui.padding_small
 				spacing: 4
@@ -49,16 +49,16 @@ fn error_view(mut window gui.Window) gui.View {
 				spacing: 4
 				content: [
 					gui.button(
-            id_focus: 1
+						id_focus:    1
 						size_border: 2
 						width:       (w / 10) * 3
 						content:     [
 							gui.text(text: 'Back to login'),
 						]
 						on_click:    fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
-						  mut app := w.state[App]()
-              app.clear()
-              w.update_view(login_view)
+							mut app := w.state[App]()
+							app.clear()
+							w.update_view(login_view)
 						}
 					),
 				]

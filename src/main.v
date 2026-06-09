@@ -14,15 +14,15 @@ pub mut:
 	ip   string
 
 	error      string
-  user_error string
+	user_error string
 }
 
 pub fn (mut app App) clear() {
-  app.messages.clear()
-  app.msg_buf = ''
-  app.conn = vircc.IrcConn{}
-  app.ip = ''
-  app.error = ''
+	app.messages.clear()
+	app.msg_buf = ''
+	app.conn = vircc.IrcConn{}
+	app.ip = ''
+	app.error = ''
 }
 
 fn main() {

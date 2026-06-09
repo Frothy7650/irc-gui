@@ -15,23 +15,23 @@ fn login_view(mut window gui.Window) gui.View {
 		sizing:  gui.fixed_fixed
 		spacing: 0
 		content: [
-      gui.row(
-        h_align: .center
-        v_align: .top
-        sizing: gui.fill_fit
-        padding: gui.padding_small
-        spacing: 4
-        content: [
-          gui.text(
-            text:       'Login'
-            text_style: gui.TextStyle{
-              family: 'Monospace'
-              size:   32
-              color:  gui.Color{255, 255, 255, 255}
-            }
-          )
-        ]
-      ),
+			gui.row(
+				h_align: .center
+				v_align: .top
+				sizing:  gui.fill_fit
+				padding: gui.padding_small
+				spacing: 4
+				content: [
+					gui.text(
+						text:       'Login'
+						text_style: gui.TextStyle{
+							family: 'Monospace'
+							size:   32
+							color:  gui.Color{255, 255, 255, 255}
+						}
+					),
+				]
+			),
 			gui.row(
 				h_align: .center
 				sizing:  gui.fill_fit
@@ -49,8 +49,8 @@ fn login_view(mut window gui.Window) gui.View {
 							app.nick = s
 						}
 						on_enter:        fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
-              mut app := w.state[App]()
-              app.nick = app.nick.trim_space()
+							mut app := w.state[App]()
+							app.nick = app.nick.trim_space()
 							w.set_id_focus(2)
 						}
 					),
@@ -66,7 +66,7 @@ fn login_view(mut window gui.Window) gui.View {
 						id_focus:        2
 						text:            app.ip
 						width:           500
-            height:          1
+						height:          1
 						placeholder:     'irc.example.chat...'
 						sizing:          gui.fixed_fit
 						on_text_changed: fn (_ &gui.Layout, s string, mut w gui.Window) {
@@ -74,8 +74,8 @@ fn login_view(mut window gui.Window) gui.View {
 							app.ip = s
 						}
 						on_enter:        fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
-              mut app := w.state[App]()
-              app.ip = app.ip.trim_space()
+							mut app := w.state[App]()
+							app.ip = app.ip.trim_space()
 							w.set_id_focus(3)
 						}
 					),
@@ -86,13 +86,13 @@ fn login_view(mut window gui.Window) gui.View {
 				v_align: .bottom
 				padding: gui.padding_small
 				sizing:  gui.fixed_fit
-        spacing: 4
+				spacing: 4
 				content: [
 					gui.button(
 						id_focus:    3
 						size_border: 2
 						width:       390
-            height:      55
+						height:      55
 						content:     [
 							gui.text(text: 'Connect'),
 						]
@@ -116,8 +116,16 @@ fn login_view(mut window gui.Window) gui.View {
 
 							go fn [mut app, mut w] () {
 								for app.conn.is_running {
-									app.messages << app.conn.readline() or { exit(err.code()) }
+									line := app.conn.readline() or { exit(err.code()) }
+									app.messages << line
 									w.update_window()
+									if !w.has_focus() {
+										w.set_id_focus(1)
+										w.native_notification(
+											title: 'new message from ${app.ip}'
+											body:  line
+										)
+									}
 								}
 							}()
 						}
