@@ -6,7 +6,7 @@ import gui
 @[heap]
 struct App {
 pub mut:
-	messages []string
+	messages []vircc.IrcMsg
 	msg_buf  string
 	conn     vircc.IrcConn
 
@@ -15,6 +15,9 @@ pub mut:
 
 	error      string
 	user_error string
+
+  ip_error   string
+  nick_error string
 }
 
 pub fn (mut app App) clear() {
@@ -35,7 +38,8 @@ fn main() {
 	)
 
 	mut t := gui.theme_dark_bordered
-	t = t.adjust_font_size(10, 15, 44)!
+	t = t.adjust_font_size(4, 15, 26)!
 	window.set_theme(t)
+	window.set_color_background(bg_window)
 	window.run()
 }

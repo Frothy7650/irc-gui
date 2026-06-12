@@ -61,6 +61,19 @@ fn error_view(mut window gui.Window) gui.View {
 							w.update_view(login_view)
 						}
 					),
+          gui.button(
+						id_focus:    2
+						size_border: 2
+						width:       (w / 10) * 3
+						content:     [
+							gui.text(text: 'Quit'),
+						]
+						on_click:    fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
+							mut app := w.state[App]()
+							app.clear()
+							exit(0)
+						}
+					),
 				]
 			),
 		]
