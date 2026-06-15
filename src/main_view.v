@@ -12,14 +12,22 @@ fn echo_msg(nick string, channel string, input string) vircc.IrcMsg {
 	if input.starts_with('/me ') {
 		action_text := input.all_after('/me ')
 		return vircc.IrcMsg{
-			prefix:  vircc.Prefix{nickname: nick, type: vircc.PrefixType.user}
+			prefix:  vircc.Prefix{
+				nickname: nick
+				type:     vircc.PrefixType.user
+			}
 			command: vircc.Command('PRIVMSG')
+      command_type: .privmsg
 			params:  [channel, '\x01ACTION ${action_text}\x01']
 		}
 	}
 	return vircc.IrcMsg{
-		prefix:  vircc.Prefix{nickname: nick, type: vircc.PrefixType.user}
+		prefix:  vircc.Prefix{
+			nickname: nick
+			type:     vircc.PrefixType.user
+		}
 		command: vircc.Command('PRIVMSG')
+    command_type: .privmsg
 		params:  [channel, input]
 	}
 }
@@ -36,17 +44,20 @@ fn render_msg(msg vircc.IrcMsg, _ int, app &App) gui.View {
 						action_text := trailing[8..trailing.len - 1]
 						return gui.row(
 							spacing: 8
-							padding: gui.Padding{4, 0, 4, 0}
+							padding: gui.Padding{0, 0, 0, 0}
 							content: [
 								gui.text(
 									text:       tstamp()
-									text_style: gui.TextStyle{ size: 13, color: text_muted }
+									text_style: gui.TextStyle{
+										size:  20
+										color: text_muted
+									}
 								),
 								gui.text(
 									text:       '* ${msg.prefix.nickname} ${action_text}'
 									text_style: gui.TextStyle{
 										family:   'Monospace'
-										size:     16
+										size:     20
 										color:    col_action
 										typeface: .italic
 									}
@@ -59,23 +70,30 @@ fn render_msg(msg vircc.IrcMsg, _ int, app &App) gui.View {
 					body_color := if is_self { col_self } else { text_main }
 					return gui.row(
 						spacing: 8
-						padding: gui.Padding{4, 0, 4, 0}
+						padding: gui.Padding{0, 0, 0, 0}
 						content: [
 							gui.text(
 								text:       tstamp()
-								text_style: gui.TextStyle{ size: 13, color: text_muted }
+								text_style: gui.TextStyle{
+									size:  20
+									color: text_muted
+								}
 							),
 							gui.text(
 								text:       '<${msg.prefix.nickname}>'
 								text_style: gui.TextStyle{
-									size:     16
+									size:     20
 									color:    nick_col
 									typeface: .bold
 								}
 							),
 							gui.text(
 								text:       trailing
-								text_style: gui.TextStyle{ family: 'Monospace', size: 18, color: body_color }
+								text_style: gui.TextStyle{
+									family: 'Monospace'
+									size:   20
+									color:  body_color
+								}
 							),
 						]
 					)
@@ -88,59 +106,110 @@ fn render_msg(msg vircc.IrcMsg, _ int, app &App) gui.View {
 					}
 					return gui.row(
 						spacing: 8
-						padding: gui.Padding{4, 0, 4, 0}
+						padding: gui.Padding{0, 0, 0, 0}
 						content: [
 							gui.text(
 								text:       tstamp()
-								text_style: gui.TextStyle{ size: 13, color: text_muted }
+								text_style: gui.TextStyle{
+									size:  20
+									color: text_muted
+								}
 							),
 							gui.text(
 								text:       notice_text
-								text_style: gui.TextStyle{ family: 'Monospace', size: 18, color: col_notice }
+								text_style: gui.TextStyle{
+									family: 'Monospace'
+									size:   20
+									color:  col_notice
+								}
 							),
 						]
 					)
 				}
 				'JOIN' {
 					return gui.row(
-						padding: gui.Padding{4, 0, 4, 0}
+						padding: gui.Padding{0, 0, 0, 0}
 						content: [
 							gui.text(
+								text:       tstamp()
+								text_style: gui.TextStyle{
+									size:  20
+									color: text_muted
+								}
+							),
+							gui.text(
 								text:       msg.message
-								text_style: gui.TextStyle{ family: 'Monospace', size:     15, color: col_join }
+								text_style: gui.TextStyle{
+									family: 'Monospace'
+									size:   20
+									color:  col_join
+								}
 							),
 						]
 					)
 				}
 				'PART' {
 					return gui.row(
-						padding: gui.Padding{4, 0, 4, 0}
+						padding: gui.Padding{0, 0, 0, 0}
 						content: [
 							gui.text(
+								text:       tstamp()
+								text_style: gui.TextStyle{
+									size:  20
+									color: text_muted
+								}
+							),
+							gui.text(
 								text:       msg.message
-								text_style: gui.TextStyle{ family: 'Monospace', size:     15, color: col_part }
+								text_style: gui.TextStyle{
+									family: 'Monospace'
+									size:   20
+									color:  col_part
+								}
 							),
 						]
 					)
 				}
 				'QUIT' {
 					return gui.row(
-						padding: gui.Padding{4, 0, 4, 0}
+						padding: gui.Padding{0, 0, 0, 0}
 						content: [
 							gui.text(
+								text:       tstamp()
+								text_style: gui.TextStyle{
+									size:  20
+									color: text_muted
+								}
+							),
+							gui.text(
 								text:       msg.message
-								text_style: gui.TextStyle{ family: 'Monospace', size:     15, color: col_quit }
+								text_style: gui.TextStyle{
+									family: 'Monospace'
+									size:   20
+									color:  col_quit
+								}
 							),
 						]
 					)
 				}
 				'KICK' {
 					return gui.row(
-						padding: gui.Padding{4, 0, 4, 0}
+						padding: gui.Padding{0, 0, 0, 0}
 						content: [
 							gui.text(
+								text:       tstamp()
+								text_style: gui.TextStyle{
+									size:  20
+									color: text_muted
+								}
+							),
+							gui.text(
 								text:       msg.message
-								text_style: gui.TextStyle{ family: 'Monospace', size:     15, color: col_kick }
+								text_style: gui.TextStyle{
+									family: 'Monospace'
+									size:   20
+									color:  col_kick
+								}
 							),
 						]
 					)
@@ -151,11 +220,22 @@ fn render_msg(msg vircc.IrcMsg, _ int, app &App) gui.View {
 				else {
 					if msg.message.len > 0 {
 						return gui.row(
-							padding: gui.Padding{4, 0, 4, 0}
+							padding: gui.Padding{0, 0, 0, 0}
 							content: [
 								gui.text(
+									text:       tstamp()
+									text_style: gui.TextStyle{
+										size:  20
+										color: text_muted
+									}
+								),
+								gui.text(
 									text:       msg.message
-									text_style: gui.TextStyle{ family: 'Monospace', size:     15, color: text_dim }
+									text_style: gui.TextStyle{
+										family: 'Monospace'
+										size:   20
+										color:  text_dim
+									}
 								),
 							]
 						)
@@ -166,15 +246,33 @@ fn render_msg(msg vircc.IrcMsg, _ int, app &App) gui.View {
 		}
 		int {
 			code := msg.command as int
-			error_codes := [421, 422, 431, 432, 433, 436, 441, 442, 443, 451,
-				461, 462, 463, 464, 465, 467, 471, 473, 475, 481, 482, 501, 502]
-			color := if code in error_codes { col_error } else { text_dim }
+			error_codes := [421, 422, 431, 432, 433, 436, 441, 442, 443, 451, 461, 462, 463, 464,
+				465, 467, 471, 473, 475, 481, 482, 501, 502]
+			motd_code := 372
+			color := if code in error_codes {
+				col_error
+			} else if code == motd_code {
+				text_main
+			} else {
+				text_dim
+			}
 			return gui.row(
-				padding: gui.Padding{4, 0, 4, 0}
+				padding: gui.Padding{0, 0, 0, 0}
 				content: [
 					gui.text(
+						text:       tstamp()
+						text_style: gui.TextStyle{
+							size:  20
+							color: text_muted
+						}
+					),
+					gui.text(
 						text:       msg.message
-						text_style: gui.TextStyle{ family: 'Monospace', size:     15, color: color }
+						text_style: gui.TextStyle{
+							family: 'Monospace'
+							size:   20
+							color:  color
+						}
 					),
 				]
 			)
@@ -193,7 +291,11 @@ fn main_view(mut window gui.Window) gui.View {
 
 	status_color := if app.conn.state.is_running { col_notice } else { col_error }
 	status_text := if app.conn.state.is_running { 'connected' } else { 'disconnected' }
-	channel_text := if app.conn.state.channel == '' { 'not in a channel' } else { app.conn.state.channel }
+	channel_text := if app.conn.state.channel == '' {
+		'not in a channel'
+	} else {
+		app.conn.state.channel
+	}
 
 	return gui.column(
 		width:   w
@@ -209,15 +311,25 @@ fn main_view(mut window gui.Window) gui.View {
 				content: [
 					gui.text(
 						text:       app.conn.state.nick
-						text_style: gui.TextStyle{ size: 15, color: col_self, typeface: .bold }
+						text_style: gui.TextStyle{
+							size:     25
+							color:    col_self
+							typeface: .bold
+						}
 					),
 					gui.text(
 						text:       channel_text
-						text_style: gui.TextStyle{ size: 15, color: text_dim }
+						text_style: gui.TextStyle{
+							size:  25
+							color: text_dim
+						}
 					),
 					gui.text(
 						text:       status_text
-						text_style: gui.TextStyle{ size: 15, color: status_color }
+						text_style: gui.TextStyle{
+							size:  25
+							color: status_color
+						}
 					),
 				]
 			),
@@ -237,21 +349,27 @@ fn main_view(mut window gui.Window) gui.View {
 				spacing: 8
 				content: [
 					gui.input(
-						id_focus:        1
-						text:            app.msg_buf
-						placeholder:     'type here...'
-						text_style:      gui.TextStyle{ size: 16, color: text_main }
-						placeholder_style: gui.TextStyle{ size: 16, color: text_muted }
-						radius:          gui.radius_small
-						color:           bg_input
-						color_border:    border_col
-						sizing:          gui.fill_fill
-						on_text_changed: fn (_ &gui.Layout, s string, mut w gui.Window) {
+						id_focus:          1
+						text:              app.msg_buf
+						placeholder:       'type here...'
+						text_style:        gui.TextStyle{
+							size:  26
+							color: text_main
+						}
+						placeholder_style: gui.TextStyle{
+							size:  26
+							color: text_muted
+						}
+						radius:            gui.radius_small
+						color:             bg_input
+						color_border:      border_col
+						sizing:            gui.fill_fill
+						on_text_changed:   fn (_ &gui.Layout, s string, mut w gui.Window) {
 							mut app := w.state[App]()
 							app.msg_buf = s
 							app.user_error = ''
 						}
-						on_enter: fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
+						on_enter:          fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
 							mut app := w.state[App]()
 
 							if app.msg_buf.starts_with('/quit') {
@@ -259,9 +377,17 @@ fn main_view(mut window gui.Window) gui.View {
 								exit(0)
 							} else if app.msg_buf.starts_with('/disconnect') {
 								app.conn.writeline('/quit${app.msg_buf.all_after('/disconnect')}')
+								app.conn.disconnect()
 								app.clear()
 								w.update_view(login_view)
 								return
+							} else if app.msg_buf.starts_with('/clear') {
+								app.messages.clear()
+								app.msg_buf = ''
+								return
+							} else if app.msg_buf.starts_with('/join')
+								|| app.msg_buf.starts_with('/part') {
+								app.messages.clear()
 							}
 
 							app.user_error = app.conn.writeline(app.msg_buf) or {
@@ -270,8 +396,10 @@ fn main_view(mut window gui.Window) gui.View {
 								return
 							}
 
-							if app.conn.state.channel != '' && (app.msg_buf.starts_with('/me ') || !app.msg_buf.starts_with('/')) {
-								app.messages << echo_msg(app.conn.state.nick, app.conn.state.channel, app.msg_buf)
+							if app.conn.state.channel != '' && (app.msg_buf.starts_with('/me ')
+								|| !app.msg_buf.starts_with('/')) {
+								app.messages << echo_msg(app.conn.state.nick,
+									app.conn.state.channel, app.msg_buf)
 							}
 
 							app.msg_buf = ''
@@ -281,15 +409,20 @@ fn main_view(mut window gui.Window) gui.View {
 						id_focus:    2
 						width:       80
 						radius:      gui.radius_small
+						height:      10
 						color:       col_btn
 						color_hover: col_btn_hover
+						color_focus: col_btn
 						content:     [
 							gui.text(
 								text:       'Send'
-								text_style: gui.TextStyle{ size: 16, color: text_main }
+								text_style: gui.TextStyle{
+									size:  26
+									color: text_main
+								}
 							),
 						]
-						on_click: fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
+						on_click:    fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
 							mut app := w.state[App]()
 
 							if app.msg_buf.starts_with('/quit') {
@@ -308,8 +441,10 @@ fn main_view(mut window gui.Window) gui.View {
 								return
 							}
 
-							if app.conn.state.channel != '' && (app.msg_buf.starts_with('/me ') || !app.msg_buf.starts_with('/')) {
-								app.messages << echo_msg(app.conn.state.nick, app.conn.state.channel, app.msg_buf)
+							if app.conn.state.channel != '' && (app.msg_buf.starts_with('/me ')
+								|| !app.msg_buf.starts_with('/')) {
+								app.messages << echo_msg(app.conn.state.nick,
+									app.conn.state.channel, app.msg_buf)
 							}
 
 							app.msg_buf = ''
@@ -323,7 +458,10 @@ fn main_view(mut window gui.Window) gui.View {
 					content: [
 						gui.text(
 							text:       app.user_error
-							text_style: gui.TextStyle{ size: 13, color: col_error }
+							text_style: gui.TextStyle{
+								size:  20
+								color: col_error
+							}
 						),
 					]
 				)

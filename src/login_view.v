@@ -8,12 +8,12 @@ fn login_view(mut window gui.Window) gui.View {
 	app := window.state[App]()
 
 	input_style := gui.TextStyle{
-		size:   17
-		color:  text_main
+		size:  26
+		color: text_main
 	}
 	placeholder_style := gui.TextStyle{
-		size:   17
-		color:  text_muted
+		size:  26
+		color: text_muted
 	}
 
 	return gui.column(
@@ -25,41 +25,41 @@ fn login_view(mut window gui.Window) gui.View {
 		spacing: 0
 		content: [
 			gui.column(
-				width:    440
-				sizing:   gui.fixed_fit
-				color:    bg_panel
-				radius:   gui.radius_medium
-				padding:  gui.padding_large
-				spacing:  12
-				content:  [
+				width:   440
+				sizing:  gui.fixed_fit
+				color:   bg_panel
+				radius:  gui.radius_medium
+				padding: gui.padding_large
+				spacing: 12
+				content: [
 					gui.row(
 						h_align: .center
 						content: [
 							gui.text(
 								text:       'Login'
 								text_style: gui.TextStyle{
-									size:   32
-									color:  text_main
+									size:  32
+									color: text_main
 								}
 							),
 						]
 					),
 					gui.input(
-						id_focus:        1
-						text:            app.nick
-						placeholder:     'nickname...'
-						text_style:      input_style
+						id_focus:          1
+						text:              app.nick
+						placeholder:       'nickname...'
+						text_style:        input_style
 						placeholder_style: placeholder_style
-						radius:          gui.radius_small
-						color:           bg_input
-						color_border:    border_col
-						sizing:          gui.fill_fit
-						on_text_changed: fn (_ &gui.Layout, s string, mut w gui.Window) {
+						radius:            gui.radius_small
+						color:             bg_input
+						color_border:      border_col
+						sizing:            gui.fill_fit
+						on_text_changed:   fn (_ &gui.Layout, s string, mut w gui.Window) {
 							mut app := w.state[App]()
 							app.nick = s
 							app.nick_error = ''
 						}
-						on_enter: fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
+						on_enter:          fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
 							mut app := w.state[App]()
 							app.nick = app.nick.trim_space()
 							if app.nick.len == 0 {
@@ -72,7 +72,10 @@ fn login_view(mut window gui.Window) gui.View {
 					if app.nick_error != '' {
 						gui.text(
 							text:       app.nick_error
-							text_style: gui.TextStyle{ size: 14, color: col_error }
+							text_style: gui.TextStyle{
+								size:  20
+								color: col_error
+							}
 						)
 					} else {
 						gui.row(content: [])
@@ -87,12 +90,12 @@ fn login_view(mut window gui.Window) gui.View {
 						color:             bg_input
 						color_border:      border_col
 						sizing:            gui.fill_fit
-						on_text_changed: fn (_ &gui.Layout, s string, mut w gui.Window) {
+						on_text_changed:   fn (_ &gui.Layout, s string, mut w gui.Window) {
 							mut app := w.state[App]()
 							app.ip_error = ''
 							app.ip = s
 						}
-						on_enter: fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
+						on_enter:          fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
 							mut app := w.state[App]()
 							app.ip = app.ip.trim_space()
 							if app.ip.len == 0 {
@@ -105,7 +108,10 @@ fn login_view(mut window gui.Window) gui.View {
 					if app.ip_error != '' {
 						gui.text(
 							text:       app.ip_error
-							text_style: gui.TextStyle{ size: 13, color: col_error }
+							text_style: gui.TextStyle{
+								size:  20
+								color: col_error
+							}
 						)
 					} else {
 						gui.row(content: [])
@@ -113,15 +119,21 @@ fn login_view(mut window gui.Window) gui.View {
 					gui.button(
 						id_focus:    3
 						radius:      gui.radius_small
+						height:      2
+						width:       320
 						color:       col_btn
 						color_hover: col_btn_hover
+						color_focus: col_btn
 						content:     [
 							gui.text(
 								text:       'Connect'
-								text_style: gui.TextStyle{ size: 18, color: text_main }
+								text_style: gui.TextStyle{
+									size:  20
+									color: text_main
+								}
 							),
 						]
-						on_click: fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
+						on_click:    fn (_ &gui.Layout, mut _ gui.Event, mut w gui.Window) {
 							mut app := w.state[App]()
 							if app.nick_error != '' {
 								w.set_id_focus(1)
@@ -155,21 +167,27 @@ fn login_view(mut window gui.Window) gui.View {
 										w.set_id_focus(1)
 										return
 									}
+
 									app.messages << msg
 									w.update_window()
+
 									if !w.has_focus() {
 										w.set_id_focus(1)
-										w.native_notification(
-											title: 'new message from ${app.ip}'
-											body:  msg.message
-										)
+										if (msg.command_type == .privmsg
+											|| msg.command_type == .notice)
+											&& msg.message.trim_space() != '' {
+											w.native_notification(
+												title: 'new message from ${app.ip}'
+												body:  msg.message
+											)
+										}
 									}
 								}
 							}()
 						}
+					),
+				]
 			),
-		]
-	)
 		]
 	)
 }
