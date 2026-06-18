@@ -25,6 +25,11 @@ context.task(
 )
 
 context.task(
+  name: 'windows'
+  run:  |self| system('v -cc msvc src/. -o ${app_name}')
+)
+
+context.task(
 	name: 'quick'
 	run:  |self| system('v -cc tcc -d none -cflags "-O0" src/. -o ${app_name}')
 )
